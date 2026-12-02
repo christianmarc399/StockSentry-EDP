@@ -1,0 +1,8 @@
+<?php
+$allowedRoles=['Supplier']; require_once '../includes/auth_check.php'; require_once '../includes/db.php';
+$supplierId=(int)($_SESSION['supplier_id']??0);if(!$supplierId){$u=$conn->query('SELECT supplier_id FROM users WHERE id='.(int)$_SESSION['user_id'])->fetch_assoc();$supplierId=(int)($u['supplier_id']??0);}
+$group=trim($_GET['group_id']??'');if($group===''){http_response_code(400);exit('Missing purchase.');}$g=$conn->real_escape_string($group);$where=strpos($group,'purchase-')===0?'po.id='.(int)substr($group,9):"po.order_group_id='$g'";
+$check=$conn->query("SELECT COUNT(*) n FROM purchase_orders po WHERE $where AND po.supplier_id=$supplierId")->fetch_assoc();if(!$check||(int)$check['n']===0){http_response_code(403);exit('Access denied.');}
+$stmt=$conn->prepare('SELECT invoice_path,invoice_original_name,invoice_mime_type FROM purchase_receipts WHERE order_group_id=?');$stmt->bind_param('s',$group);$stmt->execute();$f=$stmt->get_result()->fetch_assoc();$stmt->close();if(!$f||empty($f['invoice_path'])){http_response_code(404);exit('Invoice not found.');}
+$base=realpath(__DIR__.'/../private_uploads/invoices');$path=realpath(__DIR__.'/../'.$f['invoice_path']);if(!$base||!$path||strpos($path,$base.DIRECTORY_SEPARATOR)!==0||!is_file($path)){http_response_code(404);exit('Invoice unavailable.');}
+$name=preg_replace('/[^A-Za-z0-9._ -]/','_',basename($f['invoice_original_name']?:'invoice'));header('Content-Type: '.($f['invoice_mime_type']?:'application/octet-stream'));header('X-Content-Type-Options: nosniff');header('Content-Disposition: '.(isset($_GET['download'])?'attachment':'inline').'; filename="'.$name.'"');header('Content-Length: '.filesize($path));readfile($path);exit;

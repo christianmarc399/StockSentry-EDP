@@ -1,0 +1,14 @@
+<?php
+
+
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$_SESSION = [];
+session_destroy();
+
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Location: login.php");
+exit;
