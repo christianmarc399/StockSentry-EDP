@@ -26,7 +26,7 @@ $orders=$conn->query("SELECT po.*,si.name item_name,si.generic_name,si.brand_nam
 <div class="app-header"><h1>Purchase Orders</h1><p>Review orders sent to your company and update their fulfilment status.</p></div>
 <div class="table-frame">
   <table class="data-table" id="supplierPoTable">
-<thead><tr><th>PO #</th><th>ITEM</th><th>SKU</th><th>DOSAGE</th><th>SPECIFICATIONS</th><th>PACKAGING</th><th>QTY</th><th>CREATED</th><th>FROM</th><th>STATUS</th><th>ACTION</th></tr></thead>
+<thead><tr><th>PO #</th><th>SKU</th><th>ITEM</th><th>DOSAGE</th><th>SPECIFICATIONS</th><th>PACKAGING</th><th>QTY</th><th>CREATED</th><th>FROM</th><th>STATUS</th><th>ACTION</th></tr></thead>
 <tbody>
 <?php if(!$orders||$orders->num_rows===0): ?>
 <tr><td colspan="11">No purchase orders yet.</td></tr>
@@ -39,8 +39,8 @@ $orders=$conn->query("SELECT po.*,si.name item_name,si.generic_name,si.brand_nam
 ?>
 <tr id="po-<?php echo (int)$po['id']; ?>" data-po-id="<?php echo $po['id']; ?>">
 <td>#<?php echo str_pad($po['id'],4,'0',STR_PAD_LEFT); ?></td>
-<td><?php if(!empty($po['brand_name'])): ?><strong><?php echo htmlspecialchars($po['brand_name']); ?></strong><div class="muted">Generic: <?php echo htmlspecialchars($po['generic_name']?:$po['item_name']); ?></div><?php else: ?><strong><?php echo htmlspecialchars($po['generic_name']?:$po['item_name']); ?></strong><?php endif; ?></td>
 <td><?php echo htmlspecialchars($po['sku']); ?></td>
+<td><?php if(!empty($po['brand_name'])): ?><strong><?php echo htmlspecialchars($po['brand_name']); ?></strong><div class="muted">Generic: <?php echo htmlspecialchars($po['generic_name']?:$po['item_name']); ?></div><?php else: ?><strong><?php echo htmlspecialchars($po['generic_name']?:$po['item_name']); ?></strong><?php endif; ?></td>
 <td><?php echo htmlspecialchars($po['dosage'] ?: '—'); ?></td>
 <td><?php echo htmlspecialchars($po['specifications'] ?: '—'); ?></td>
 <td><?php echo htmlspecialchars($po['packaging'] ?: '—'); ?></td>

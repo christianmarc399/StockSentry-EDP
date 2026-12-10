@@ -32,7 +32,7 @@ $alerts = $conn->query("
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StockSentry — Manager Dashboard</title>
-  <link rel="stylesheet" href="../assets/css/style.css?v=24">
+  <link rel="stylesheet" href="../assets/css/style.css?v=25">
 </head>
 <body>
 
@@ -43,12 +43,21 @@ $alerts = $conn->query("
     <p>Snapshot of stock health, alerts, and pending approvals</p>
   </div>
 
-  <div class="stat-grid">
-    <div class="stat-tile"><span class="stat-tile__label">Items Tracked</span><span class="stat-tile__value"><?php echo $itemsTracked; ?></span></div>
-    <div class="stat-tile"><span class="stat-tile__label">Low Stock</span><span class="stat-tile__value"><?php echo $lowStock; ?></span></div>
-    <div class="stat-tile"><span class="stat-tile__label">Expiring Soon</span><span class="stat-tile__value"><?php echo $expiring; ?></span></div>
-    <div class="stat-tile"><span class="stat-tile__label">Awaiting Approval</span><span class="stat-tile__value"><?php echo $pendingPOs; ?></span></div>
+  <div class="dashboard-live-row"><span class="dashboard-live-indicator" data-dashboard-live-status data-state="loading">Connecting live data…</span><span class="dashboard-live-updated" data-dashboard-updated>Checking for updates</span></div>
+<div class="stat-grid">
+    <div class="stat-tile"><span class="stat-tile__label">Items Tracked</span><span class="stat-tile__value" data-api-stat="itemsTracked"><?php echo $itemsTracked; ?></span></div>
+    <div class="stat-tile"><span class="stat-tile__label">Low Stock</span><span class="stat-tile__value" data-api-stat="lowStock"><?php echo $lowStock; ?></span></div>
+    <div class="stat-tile"><span class="stat-tile__label">Expiring Soon</span><span class="stat-tile__value" data-api-stat="expiring"><?php echo $expiring; ?></span></div>
+    <div class="stat-tile"><span class="stat-tile__label">Awaiting Approval</span><span class="stat-tile__value" data-api-stat="pendingPOs"><?php echo $pendingPOs; ?></span></div>
   </div>
+<section class="dashboard-analytics" aria-labelledby="analytics-title">
+  <h2 class="section-title" id="analytics-title">Statistics &amp; Analytics</h2>
+  <div class="dashboard-chart-grid">
+    <article class="dashboard-chart-card"><h3>Stock Condition</h3><p>Tracked items compared with reorder thresholds</p><div class="dashboard-chart-visual"><canvas data-dashboard-chart="stockCondition" data-chart-type="doughnut" role="img" aria-label="Stock condition chart"></canvas></div><div class="dashboard-chart-legend" data-chart-legend="stockCondition"></div></article>
+    <article class="dashboard-chart-card"><h3>Batch Expiry</h3><p>Active batches grouped by expiry status</p><div class="dashboard-chart-visual"><canvas data-dashboard-chart="batchExpiry" data-chart-type="doughnut" role="img" aria-label="Batch expiry chart"></canvas></div><div class="dashboard-chart-legend" data-chart-legend="batchExpiry"></div></article>
+    <article class="dashboard-chart-card dashboard-chart-card--full"><h3>Purchase Orders</h3><p>Current purchase orders by status</p><div class="dashboard-chart-visual dashboard-chart-visual--wide"><canvas data-dashboard-chart="purchaseOrders" data-chart-type="bar" role="img" aria-label="Purchase orders by status chart"></canvas></div><div class="dashboard-chart-legend" data-chart-legend="purchaseOrders"></div></article>
+  </div>
+</section>
 <h2 class="section-title">Recent Alerts</h2>
   <div class="table-frame">
   <table class="data-table">
@@ -75,5 +84,6 @@ $alerts = $conn->query("
 
 <?php require '../includes/nav_end.php'; ?>
 
+<script src="../assets/js/dashboard_stats.js?v=2"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@ $recentLogins   = $conn->query("SELECT username, attempted_at, logged_at FROM lo
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StockSentry — Admin Dashboard</title>
-  <link rel="stylesheet" href="../assets/css/style.css?v=24">
+  <link rel="stylesheet" href="../assets/css/style.css?v=25">
 </head>
 <body>
 
@@ -35,12 +35,20 @@ $recentLogins   = $conn->query("SELECT username, attempted_at, logged_at FROM lo
     <p>Accounts, records, and system health — stock operations live under the Manager role</p>
   </div>
 
-  <div class="stat-grid">
-    <div class="stat-tile"><span class="stat-tile__label">User Accounts</span><span class="stat-tile__value"><?php echo $totalUsers; ?></span></div>
-    <div class="stat-tile"><span class="stat-tile__label">Supplier Records</span><span class="stat-tile__value"><?php echo $totalSuppliers; ?></span></div>
-    <div class="stat-tile"><span class="stat-tile__label">Login Attempts</span><span class="stat-tile__value"><?php echo $loginAttempts; ?></span></div>
-    <div class="stat-tile"><span class="stat-tile__label">Logged Actions</span><span class="stat-tile__value"><?php echo $activityCount; ?></span></div>
+  <div class="dashboard-live-row"><span class="dashboard-live-indicator" data-dashboard-live-status data-state="loading">Connecting live data…</span><span class="dashboard-live-updated" data-dashboard-updated>Checking for updates</span></div>
+<div class="stat-grid">
+    <div class="stat-tile"><span class="stat-tile__label">User Accounts</span><span class="stat-tile__value" data-api-stat="totalUsers"><?php echo $totalUsers; ?></span></div>
+    <div class="stat-tile"><span class="stat-tile__label">Supplier Records</span><span class="stat-tile__value" data-api-stat="totalSuppliers"><?php echo $totalSuppliers; ?></span></div>
+    <div class="stat-tile"><span class="stat-tile__label">Login Attempts</span><span class="stat-tile__value" data-api-stat="loginAttempts"><?php echo $loginAttempts; ?></span></div>
+    <div class="stat-tile"><span class="stat-tile__label">Logged Actions</span><span class="stat-tile__value" data-api-stat="activityCount"><?php echo $activityCount; ?></span></div>
   </div>
+<section class="dashboard-analytics" aria-labelledby="analytics-title">
+  <h2 class="section-title" id="analytics-title">Statistics &amp; Analytics</h2>
+  <div class="dashboard-chart-grid">
+    <article class="dashboard-chart-card"><h3>Accounts by Role</h3><p>Distribution of registered accounts</p><div class="dashboard-chart-visual"><canvas data-dashboard-chart="accountsByRole" data-chart-type="doughnut" role="img" aria-label="Accounts by role chart"></canvas></div><div class="dashboard-chart-legend" data-chart-legend="accountsByRole"></div></article>
+    <article class="dashboard-chart-card"><h3>System Activity</h3><p>Logged actions over the last 7 days</p><div class="dashboard-chart-visual dashboard-chart-visual--wide"><canvas data-dashboard-chart="activityByDay" data-chart-type="bar" role="img" aria-label="System activity over the last seven days chart"></canvas></div><div class="dashboard-chart-legend" data-chart-legend="activityByDay"></div></article>
+  </div>
+</section>
 <h2 class="section-title">Accounts by Role</h2>
   <div class="table-frame">
   <table class="data-table" style="max-width:420px;">
@@ -94,5 +102,6 @@ $recentLogins   = $conn->query("SELECT username, attempted_at, logged_at FROM lo
 
 <?php require '../includes/nav_end.php'; ?>
 
+<script src="../assets/js/dashboard_stats.js?v=2"></script>
 </body>
 </html>

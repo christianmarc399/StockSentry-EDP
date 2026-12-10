@@ -260,7 +260,7 @@ function syncBatchExpiryNotifications($conn, $userId, $warningDays = 14) {
         $days = (int)$b['days_left'];
         $title = ($days < 0 ? 'Batch Expired' : ($days === 0 ? 'Batch Expires Today' : 'Batch Expiry Warning')) . ' · #' . $batchId;
         $when = $days < 0 ? abs($days) . ' day(s) ago' : ($days === 0 ? 'today' : 'in ' . $days . ' day(s)');
-        $message = $b['item_name'] . ' — Batch ' . $b['batch_number'] . ' expires ' . $when . ' (' . $expiryDate . '). ' . (int)$b['quantity_remaining'] . ' unit(s) remain.';
+        $message = $b['item_name'] . ' — Batch: ' . $b['batch_number'] . ($days < 0 ? ' expired ' : ' expires ') . $when . ' (' . $expiryDate . '). ' . (int)$b['quantity_remaining'] . ' unit(s) remain.';
         $titleLike = '%· #' . $batchId;
         $existing = $conn->prepare("SELECT id,title,message,is_read FROM notifications WHERE user_id=? AND title LIKE ? ORDER BY id DESC");
         if (!$existing) continue;
