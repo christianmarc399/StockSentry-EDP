@@ -37,8 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_item'])) {
         if ($stmt->execute()) {
             $newId = $conn->insert_id;
             $conn->query("INSERT INTO stock_log (stock_item_id, message) VALUES ($newId, 'Item added to inventory')");
-            logActivity($conn, 'stock.create', "Added item \"$name\" ($sku)");
-            $flash = "\"$name\" added to inventory.";
+            logActivity($conn, 'stock.create', "Added item \"" . ($brandName !== '' ? $brandName : $name) . "\" ($sku)");
+            $flash = "\"" . ($brandName !== '' ? $brandName : $name) . "\" added to inventory.";
             $flashType = 'success';
         } else {
             $flash = 'Could not add item — check that the SKU is unique.';

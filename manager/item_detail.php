@@ -46,6 +46,8 @@ $batchStmt->bind_param("i", $id);
 $batchStmt->execute();
 $batches = $batchStmt->get_result();
 $hasBatches = $batches->num_rows > 0;
+$activeBatchRes = $conn->query("SELECT COUNT(*) c FROM stock_batches WHERE stock_item_id=" . (int)$id . " AND is_archived=0");
+$hasActiveBatches = $activeBatchRes && (int)$activeBatchRes->fetch_assoc()['c'] > 0;
 
 $logStmt = $conn->prepare("SELECT message, logged_at FROM stock_log WHERE stock_item_id = ? ORDER BY logged_at DESC LIMIT 10");
 $logStmt->bind_param("i", $id);
@@ -65,6 +67,7 @@ $log = $logStmt->get_result();
 <?php require '../includes/nav_manager.php'; ?>
 
   <div class="app-header">
+    <div style="margin-bottom:14px;"><a href="inventory.php" class="btn-mini btn-mini-outline">Back to Inventory</a></div>
     <h1><?php echo htmlspecialchars($item['brand_name'] ?: ($item['generic_name'] ?: $item['name'])); ?></h1>
     <p><?php echo htmlspecialchars($item['sku']); ?><?php if (!empty($item['brand_name'])): ?> — Generic: <?php echo htmlspecialchars($item['generic_name'] ?: $item['name']); ?><?php endif; ?> — Medicine / supply details and stock thresholds</p>
   </div>
@@ -89,10 +92,9 @@ $log = $logStmt->get_result();
 
   <div style="margin:20px 0; display:flex; gap:14px;">
     <button class="btn-mini btn-mini-orange" onclick="openStockSentryForm('editItemDetailsForm')">Edit Item Details</button>
-    <button class="btn-mini btn-mini-orange" onclick="openStockSentryForm('qtyForm')">Adjust Quantity</button>
+    <?php if (!$hasActiveBatches): ?><button class="btn-mini btn-mini-orange" onclick="openStockSentryForm('qtyForm')">Adjust Quantity</button><?php endif; ?>
     <button class="btn-mini btn-mini-outline" onclick="openStockSentryForm('thresholdForm')">Edit Threshold</button>
     <?php if (!$hasBatches): ?><button class="btn-mini btn-mini-outline" onclick="openStockSentryForm('expiryForm')">Edit Expiry Date</button><?php endif; ?>
-    <a href="inventory.php" class="btn-mini btn-mini-outline">Back to Inventory</a>
   </div>
 
 
@@ -108,10 +110,12 @@ $log = $logStmt->get_result();
     <button type="submit" name="save_item_details" class="btn-mini btn-mini-orange">Save Changes</button>
   </form>
 
+  <?php if (!$hasActiveBatches): ?>
   <form id="qtyForm" class="mini-form hidden item-action-form" data-action="adjust_quantity" data-item-id="<?php echo $item['id']; ?>">
     <div class="form-group"><label>Updated Stock Quantity</label><input type="number" name="value" min="0" value="<?php echo (int)$item['quantity']; ?>" required></div>
     <button type="submit" class="btn-mini btn-mini-dark">Save Quantity</button>
   </form>
+  <?php endif; ?>
 
   <form id="thresholdForm" class="mini-form hidden item-action-form" data-action="adjust_threshold" data-item-id="<?php echo $item['id']; ?>">
     <div class="form-group"><label>Low-stock Alert Threshold</label><input type="number" name="value" min="0" value="<?php echo (int)$item['reorder_threshold']; ?>" required></div>

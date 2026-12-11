@@ -20,7 +20,7 @@ if ($itemId <= 0) {
     exit;
 }
 
-$targetStmt = $conn->prepare("SELECT name, sku FROM stock_items WHERE id = ? AND manager_tracked=1");
+$targetStmt = $conn->prepare("SELECT COALESCE(NULLIF(brand_name,''), NULLIF(generic_name,''), name) AS name, sku FROM stock_items WHERE id = ? AND manager_tracked=1");
 $targetStmt->bind_param("i", $itemId);
 $targetStmt->execute();
 $target = $targetStmt->get_result()->fetch_assoc();
@@ -48,6 +48,7 @@ if ($action === 'adjust_quantity' || $action === 'adjust_threshold') {
             $currentStmt->bind_param('i',$itemId); $currentStmt->execute(); $current=(int)$currentStmt->get_result()->fetch_assoc()['quantity']; $currentStmt->close();
             $batchCountRes=$conn->query("SELECT COUNT(*) c FROM stock_batches WHERE stock_item_id=$itemId AND is_archived=0");
             $batchCount=(int)$batchCountRes->fetch_assoc()['c'];
+            if ($batchCount>0) throw new Exception('Stock quantity is calculated from the batches. Use Adjust Qty on a batch instead.');
             if ($batchCount>0 && $value<$current) {
                 $remaining=$current-$value;
                 $batches=$conn->query("SELECT id,quantity_remaining FROM stock_batches WHERE stock_item_id=$itemId AND is_archived=0 AND quantity_remaining>0 ORDER BY CASE WHEN expiry_date IS NULL THEN 1 ELSE 0 END,expiry_date ASC,received_at ASC,id ASC FOR UPDATE");

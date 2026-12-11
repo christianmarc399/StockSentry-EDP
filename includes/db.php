@@ -246,7 +246,7 @@ function syncBatchExpiryNotifications($conn, $userId, $warningDays = 14) {
     
     
     $sql = "SELECT sb.id, sb.batch_number, sb.expiry_date, sb.quantity_remaining,
-                   si.name AS item_name, DATEDIFF(sb.expiry_date, CURDATE()) AS days_left
+                   COALESCE(NULLIF(si.brand_name,''), NULLIF(si.generic_name,''), si.name) AS item_name, DATEDIFF(sb.expiry_date, CURDATE()) AS days_left
             FROM stock_batches sb JOIN stock_items si ON si.id = sb.stock_item_id
             WHERE si.manager_tracked=1 AND sb.is_archived=0 AND sb.quantity_remaining>0
               AND sb.expiry_date IS NOT NULL
@@ -309,7 +309,7 @@ function syncManagerStockNotifications($conn, $userId) {
         while ($n = $legacy->fetch_assoc()) {
             if (!preg_match('/\[stock-item:(\d+)\]/', (string)$n['message'], $match)) continue;
             $itemId = (int)$match[1];
-            $itemStmt = $conn->prepare("SELECT name, quantity, reorder_threshold FROM stock_items WHERE id=? LIMIT 1");
+            $itemStmt = $conn->prepare("SELECT COALESCE(NULLIF(brand_name,''), NULLIF(generic_name,''), name) AS name, quantity, reorder_threshold FROM stock_items WHERE id=? LIMIT 1");
             if (!$itemStmt) continue;
             $itemStmt->bind_param('i', $itemId); $itemStmt->execute();
             $itemData = $itemStmt->get_result()->fetch_assoc(); $itemStmt->close();
@@ -331,7 +331,22 @@ function syncManagerStockNotifications($conn, $userId) {
 
     
     
-    $recovered = @$conn->query("SELECT id,name FROM stock_items WHERE manager_tracked=1 AND quantity > reorder_threshold");
+    // Older low-stock notices were saved with the generic name; refresh them to the brand name.
+    $renamed = @$conn->query("SELECT name, COALESCE(NULLIF(brand_name,''), NULLIF(generic_name,''), name) AS display_name FROM stock_items WHERE COALESCE(NULLIF(brand_name,''), NULLIF(generic_name,''), name) <> name");
+    if ($renamed) {
+        $renameStmt = $conn->prepare("UPDATE notifications SET title=?, message=REPLACE(message, ?, ?) WHERE user_id=? AND title=?");
+        if ($renameStmt) {
+            while ($r = $renamed->fetch_assoc()) {
+                $oldName = (string)$r['name']; $newName = (string)$r['display_name'];
+                $newTitle = 'Low Stock Warning: ' . $newName; $oldTitle = 'Low Stock Warning: ' . $oldName;
+                $renameStmt->bind_param('sssis', $newTitle, $oldName, $newName, $userId, $oldTitle);
+                $renameStmt->execute();
+            }
+            $renameStmt->close();
+        }
+    }
+
+    $recovered = @$conn->query("SELECT id,COALESCE(NULLIF(brand_name,''), NULLIF(generic_name,''), name) AS name FROM stock_items WHERE manager_tracked=1 AND quantity > reorder_threshold");
     if ($recovered) {
         $closeState = $conn->prepare("INSERT INTO manager_stock_alert_state (user_id,stock_item_id,is_active) VALUES (?, ?, 0) ON DUPLICATE KEY UPDATE is_active=0");
         $closeNotices = $conn->prepare("UPDATE notifications SET is_read=1 WHERE user_id=? AND title LIKE ? AND is_read=0");
@@ -344,7 +359,7 @@ function syncManagerStockNotifications($conn, $userId) {
         if ($closeNotices) $closeNotices->close();
     }
 
-    $rows = @$conn->query("SELECT id,name,quantity,reorder_threshold FROM stock_items WHERE manager_tracked=1 AND quantity <= reorder_threshold ORDER BY quantity ASC");
+    $rows = @$conn->query("SELECT id,COALESCE(NULLIF(brand_name,''), NULLIF(generic_name,''), name) AS name,quantity,reorder_threshold FROM stock_items WHERE manager_tracked=1 AND quantity <= reorder_threshold ORDER BY quantity ASC");
     if (!$rows) return;
     while ($item = $rows->fetch_assoc()) {
         $itemId = (int)$item['id'];

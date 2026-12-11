@@ -2,7 +2,7 @@
 $allowedRoles=['Supplier']; require_once '../includes/auth_check.php'; require_once '../includes/db.php'; header('Content-Type: application/json');
 $response=['status'=>'error','message'=>'Invalid request.']; $action=$_POST['action']??''; $poId=(int)($_POST['po_id']??0); $supplierId=(int)($_SESSION['supplier_id']??0);
 if(!$supplierId){$r=$conn->query("SELECT supplier_id FROM users WHERE id=".(int)$_SESSION['user_id'])->fetch_assoc();$supplierId=(int)($r['supplier_id']??0);}
-$stmt=$conn->prepare("SELECT po.*,si.name item_name FROM purchase_orders po JOIN stock_items si ON si.id=po.stock_item_id WHERE po.id=? AND po.supplier_id=?");$stmt->bind_param('ii',$poId,$supplierId);$stmt->execute();$po=$stmt->get_result()->fetch_assoc();$stmt->close();
+$stmt=$conn->prepare("SELECT po.*,COALESCE(NULLIF(si.brand_name,''), NULLIF(si.generic_name,''), si.name) item_name FROM purchase_orders po JOIN stock_items si ON si.id=po.stock_item_id WHERE po.id=? AND po.supplier_id=?");$stmt->bind_param('ii',$poId,$supplierId);$stmt->execute();$po=$stmt->get_result()->fetch_assoc();$stmt->close();
 if(!$po){$response['message']='Purchase order not found or not assigned to your supplier.';echo json_encode($response);exit;}
 if($action==='reject'){
   if($po['status']!=='sent'){$response['message']='Only newly sent orders can be rejected.';echo json_encode($response);exit;}

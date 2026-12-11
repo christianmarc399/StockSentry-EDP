@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 10, 2026 at 04:14 PM
+-- Generation Time: Dec 11, 2026 at 04:59 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -239,7 +239,46 @@ INSERT INTO `activity_log` (`id`, `username`, `role`, `action`, `details`, `logg
 (196, 'Manager 1', 'Manager', 'po.approve', 'Approved PO #30 for \"Enervon w/ Zinc\"', '2026-12-10 08:22:12'),
 (197, 'MedSupply Co.', 'Supplier', 'po.supplier.acknowledge', 'Supplier acknowledged PO #30 for \"Multivitamins + Zinc\"', '2026-12-10 08:22:26'),
 (198, 'MedSupply Co.', 'Supplier', 'po.supplier.ship', 'Supplier marked as shipped PO #30 for \"Multivitamins + Zinc\"', '2026-12-10 08:22:29'),
-(199, 'Manager 1', 'Manager', 'po.receive', 'Received PO #30 — +20 units of Enervon w/ Zinc (batch BATCH - 5)', '2026-12-10 08:22:41');
+(199, 'Manager 1', 'Manager', 'po.receive', 'Received PO #30 — +20 units of Enervon w/ Zinc (batch BATCH - 5)', '2026-12-10 08:22:41'),
+(200, 'MedSupply Co.', 'Supplier', 'supplier.item.create', 'Supplier added catalogue item #15', '2026-12-11 03:27:13'),
+(201, 'Manager 1', 'Manager', 'po.create', 'Raised order for 50 x \"Berocca Performans\" from \"MedSupply Co.\"', '2026-12-11 03:28:18'),
+(202, 'Manager 1', 'Manager', 'po.create', 'Raised order for 20 x \"Bioflu\" from \"MedSupply Co.\"', '2026-12-11 03:28:18'),
+(203, 'Manager 1', 'Manager', 'po.create', 'Raised order for 20 x \"Insulin Vial\" from \"MedSupply Co.\"', '2026-12-11 03:28:18'),
+(204, 'Manager 1', 'Manager', 'po.approve', 'Approved PO #31 for \"Berocca Performans\"', '2026-12-11 03:28:23'),
+(205, 'Manager 1', 'Manager', 'po.approve', 'Approved PO #33 for \"Insulin Vial\"', '2026-12-11 03:28:25'),
+(206, 'Manager 1', 'Manager', 'po.approve', 'Approved PO #32 for \"Bioflu\"', '2026-12-11 03:28:26'),
+(207, 'MedSupply Co.', 'Supplier', 'po.supplier.acknowledge', 'Supplier acknowledged PO #31 for \"Multivitamins and Minerals\"', '2026-12-11 03:28:45'),
+(208, 'MedSupply Co.', 'Supplier', 'po.supplier.acknowledge', 'Supplier acknowledged PO #32 for \"Bioflu\"', '2026-12-11 03:28:53'),
+(209, 'MedSupply Co.', 'Supplier', 'po.supplier.acknowledge', 'Supplier acknowledged PO #33 for \"Insulin Vial\"', '2026-12-11 03:28:56'),
+(210, 'MedSupply Co.', 'Supplier', 'po.supplier.ship', 'Supplier marked as shipped PO #33 for \"Insulin Vial\"', '2026-12-11 03:29:09'),
+(211, 'MedSupply Co.', 'Supplier', 'po.supplier.ship', 'Supplier marked as shipped PO #32 for \"Bioflu\"', '2026-12-11 03:29:12'),
+(212, 'MedSupply Co.', 'Supplier', 'po.supplier.ship', 'Supplier marked as shipped PO #31 for \"Multivitamins and Minerals\"', '2026-12-11 03:29:14'),
+(213, 'Manager 1', 'Manager', 'po.receive', 'Received PO #31 — +50 units of Berocca Performans (batch BATCH - 1)', '2026-12-11 03:29:54'),
+(214, 'Manager 1', 'Manager', 'po.receive', 'Received PO #33 — +20 units of Insulin Vial (batch BATCH - 4)', '2026-12-11 03:30:02'),
+(215, 'Manager 1', 'Manager', 'po.receive', 'Received PO #32 — +20 units of Bioflu (batch BATCH - 6)', '2026-12-11 03:30:18'),
+(216, 'Manager 1', 'Manager', 'stock.adjust', '\"Amoxicillin\" — Quantity set to 100 units', '2026-12-11 03:39:56'),
+(217, 'Manager 1', 'Manager', 'stock.batch.manage', 'Coamoxiclav — Batch BATCH - 1 remaining quantity adjusted from 99 to 98', '2026-12-11 03:49:56'),
+(218, 'Manager 1', 'Manager', 'po.create', 'Raised order for 20 x \"Berocca Performans\" from \"MedSupply Co.\"', '2026-12-11 03:51:36'),
+(219, 'Manager 1', 'Manager', 'po.create', 'Raised order for 20 x \"Coamoxiclav\" from \"MedSupply Co.\"', '2026-12-11 03:51:36'),
+(220, 'Manager 1', 'Manager', 'po.create', 'Raised order for 20 x \"Solmux\" from \"MedSupply Co.\"', '2026-12-11 03:51:36'),
+(221, 'Manager 1', 'Manager', 'po.create', 'Raised order for 10 x \"Insulin Vial\" from \"MedSupply Co.\"', '2026-12-11 03:51:36'),
+(222, 'Manager 1', 'Manager', 'po.approve', 'Approved PO #36 for \"Solmux\"', '2026-12-11 03:51:55'),
+(223, 'Manager 1', 'Manager', 'po.approve', 'Approved PO #34 for \"Berocca Performans\"', '2026-12-11 03:51:57'),
+(224, 'Manager 1', 'Manager', 'po.approve', 'Approved PO #37 for \"Insulin Vial\"', '2026-12-11 03:51:59'),
+(225, 'Manager 1', 'Manager', 'po.approve', 'Approved PO #35 for \"Coamoxiclav\"', '2026-12-11 03:52:00'),
+(226, 'MedSupply Co.', 'Supplier', 'po.supplier.acknowledge', 'Supplier acknowledged PO #37 for \"Insulin Vial\"', '2026-12-11 03:52:14'),
+(227, 'MedSupply Co.', 'Supplier', 'po.supplier.acknowledge', 'Supplier acknowledged PO #34 for \"Berocca Performans\"', '2026-12-11 03:52:17'),
+(228, 'MedSupply Co.', 'Supplier', 'po.supplier.acknowledge', 'Supplier acknowledged PO #36 for \"Solmux\"', '2026-12-11 03:52:20'),
+(229, 'MedSupply Co.', 'Supplier', 'po.supplier.acknowledge', 'Supplier acknowledged PO #35 for \"Coamoxiclav\"', '2026-12-11 03:52:22'),
+(230, 'MedSupply Co.', 'Supplier', 'po.supplier.ship', 'Supplier marked as shipped PO #37 for \"Insulin Vial\"', '2026-12-11 03:52:26'),
+(231, 'MedSupply Co.', 'Supplier', 'po.supplier.ship', 'Supplier marked as shipped PO #34 for \"Berocca Performans\"', '2026-12-11 03:52:29'),
+(232, 'MedSupply Co.', 'Supplier', 'po.supplier.ship', 'Supplier marked as shipped PO #36 for \"Solmux\"', '2026-12-11 03:52:31'),
+(233, 'MedSupply Co.', 'Supplier', 'po.supplier.ship', 'Supplier marked as shipped PO #35 for \"Coamoxiclav\"', '2026-12-11 03:52:33'),
+(234, 'Manager 1', 'Manager', 'po.receive', 'Received PO #36 — +20 units of Solmux (batch BATCH - 7)', '2026-12-11 03:53:04'),
+(235, 'Manager 1', 'Manager', 'po.receive', 'Received PO #34 — +20 units of Berocca Performans (batch BATCH -2)', '2026-12-11 03:53:44'),
+(236, 'Manager 1', 'Manager', 'po.receive', 'Received PO #35 — +20 units of Coamoxiclav (batch BATCH - 5)', '2026-12-11 03:53:50'),
+(237, 'Manager 1', 'Manager', 'po.receive', 'Received PO #37 — +10 units of Insulin Vial (batch BATCH - 6)', '2026-12-11 03:53:59'),
+(238, 'Manager 1', 'Manager', 'stock.delete', 'Deleted item \"Biogesic\" (SKU-3350)', '2026-12-11 03:58:03');
 
 -- --------------------------------------------------------
 
@@ -382,12 +421,13 @@ INSERT INTO `manager_stock_alert_state` (`user_id`, `stock_item_id`, `is_active`
 (6, 3, 1, '2026-10-28 08:19:24'),
 (6, 4, 0, '2026-10-28 03:55:55'),
 (6, 5, 1, '2026-10-28 03:55:55'),
-(6, 6, 1, '2026-11-28 15:46:11'),
+(6, 6, 0, '2026-12-11 03:30:21'),
 (6, 7, 1, '2026-10-28 03:55:55'),
 (6, 10, 0, '2026-10-28 03:55:55'),
 (6, 12, 0, '2026-10-28 03:55:55'),
 (6, 13, 0, '2026-12-10 08:22:43'),
-(6, 14, 1, '2026-11-30 08:57:02');
+(6, 14, 0, '2026-12-11 03:53:08'),
+(6, 15, 0, '2026-12-11 03:54:01');
 
 -- --------------------------------------------------------
 
@@ -566,7 +606,7 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `relat
 (153, 1, 'System activity', 'Amoxicillin 250mg — Batch BATCH - 1 details updated', 'info', NULL, 1, '2026-10-28 03:57:01'),
 (154, 6, 'Batch Expiry Warning · #2', 'Amoxicillin 250mg — Batch BATCH - 1 expires in 14 day(s) (2026-11-11). 100 unit(s) remain.', 'warning', NULL, 1, '2026-10-28 03:57:03'),
 (155, 1, 'System activity', 'Amoxicillin 250mg — Batch BATCH - 1 details updated', 'info', NULL, 1, '2026-10-28 03:57:34'),
-(156, 6, 'Batch Expired · #2', 'Amoxicillin — Batch: BATCH - 1 expired 31 day(s) ago (2026-11-09). 100 unit(s) remain.', 'warning', NULL, 1, '2026-10-28 03:57:37'),
+(156, 6, 'Batch Expired · #2', 'Coamoxiclav — Batch: BATCH - 1 expired 32 day(s) ago (2026-11-09). 98 unit(s) remain.', 'warning', NULL, 1, '2026-10-28 03:57:37'),
 (157, 1, 'System activity', 'Bioflu — Batch BATCH-2 removed from active inventory; history retained', 'info', NULL, 1, '2026-10-28 06:22:01'),
 (158, 1, 'System activity', 'Raised order for 100 x \"Bioflu\" from \"MedSupply Co.\"', 'info', NULL, 1, '2026-10-28 06:28:29'),
 (159, 9, 'New purchase order draft', 'A new PO #15 for 100 × \"Bioflu\" is awaiting manager approval.', 'info', 15, 1, '2026-10-28 06:28:29'),
@@ -578,11 +618,11 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `relat
 (165, 6, 'Supplier order update', 'PO #15 for \"Bioflu\" has been marked as shipped.', 'success', 15, 1, '2026-10-28 06:29:06'),
 (166, 1, 'System activity', 'Received PO #15 — +100 units of Bioflu (batch BATCH - 3)', 'info', NULL, 1, '2026-10-28 06:29:35'),
 (167, 9, 'Delivery received', 'PO #15 for \"Bioflu\" has been received by the stockroom.', 'success', 15, 1, '2026-10-28 06:29:35'),
-(168, 6, 'Batch Expired · #17', 'Bioflu — Batch: BATCH - 3 expired 36 day(s) ago (2026-11-04). 100 unit(s) remain.', 'warning', NULL, 1, '2026-10-28 06:30:01'),
+(168, 6, 'Batch Expired · #17', 'Bioflu — Batch: BATCH - 3 expired 37 day(s) ago (2026-11-04). 100 unit(s) remain.', 'warning', NULL, 1, '2026-10-28 06:30:01'),
 (169, 1, 'System activity', 'Bioflu — Batch BATCH-1 details updated', 'info', NULL, 1, '2026-10-28 06:30:26'),
-(170, 6, 'Batch Expired · #9', 'Bioflu — Batch: BATCH-1 expired 41 day(s) ago (2026-10-30). 20 unit(s) remain.', 'warning', NULL, 1, '2026-10-28 06:30:31'),
+(170, 6, 'Batch Expired · #9', 'Bioflu — Batch: BATCH-1 expired 42 day(s) ago (2026-10-30). 20 unit(s) remain.', 'warning', NULL, 1, '2026-10-28 06:30:31'),
 (171, 1, 'System activity', 'Biogesic — Batch BATCH - 1 details updated', 'info', NULL, 1, '2026-10-28 06:39:56'),
-(172, 6, 'Batch Expired · #8', 'Biogesic — Batch: BATCH - 1 expired 36 day(s) ago (2026-11-04). 100 unit(s) remain.', 'warning', NULL, 1, '2026-10-28 06:39:57'),
+(172, 6, 'Batch Expired · #8', 'Biogesic — Batch: BATCH - 1 expired 37 day(s) ago (2026-11-04). 100 unit(s) remain.', 'warning', NULL, 1, '2026-10-28 06:39:57'),
 (173, 1, 'System activity', 'Supplier updated catalogue details for item #1', 'info', NULL, 1, '2026-10-28 06:57:51'),
 (174, 1, 'System activity', 'Deleted item \"Vitamin C 500mg\" (SKU-2294)', 'info', NULL, 1, '2026-10-28 08:14:06'),
 (175, 1, 'System activity', 'Deleted item \"Surgical Masks (box)\" (SKU-2295)', 'info', NULL, 1, '2026-10-28 08:14:08'),
@@ -642,9 +682,9 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `relat
 (229, 9, 'Delivery received', 'PO #18 for \"Multivitamins + Zinc\" has been received by the stockroom.', 'success', 18, 1, '2026-11-30 07:28:40'),
 (230, 1, 'System activity', 'Received PO #19 — +1 units of Bioflu (batch BATCH - 3)', 'info', NULL, 1, '2026-11-30 07:28:49'),
 (231, 9, 'Delivery received', 'PO #19 for \"Bioflu\" has been received by the stockroom.', 'success', 19, 1, '2026-11-30 07:28:50'),
-(232, 6, 'Low Stock Warning: Multivitamins + Zinc', 'Multivitamins + Zinc has 1 units remaining. Low-stock threshold: 20 units.', 'warning', NULL, 1, '2026-11-30 07:28:54'),
+(232, 6, 'Low Stock Warning: Enervon w/ Zinc', 'Enervon w/ Zinc has 1 units remaining. Low-stock threshold: 20 units.', 'warning', NULL, 1, '2026-11-30 07:28:54'),
 (233, 1, 'System activity', 'Multivitamins + Zinc — Batch BATCH - 2 details updated', 'info', NULL, 1, '2026-11-30 07:30:38'),
-(234, 6, 'Batch Expired · #20', 'Multivitamins + Zinc — Batch: BATCH - 2 expired 9 day(s) ago (2026-12-01). 1 unit(s) remain.', 'warning', NULL, 1, '2026-11-30 07:30:39'),
+(234, 6, 'Batch Expired · #20', 'Enervon w/ Zinc — Batch: BATCH - 2 expired 10 day(s) ago (2026-12-01). 1 unit(s) remain.', 'warning', NULL, 1, '2026-11-30 07:30:39'),
 (235, 1, 'System activity', 'Supplier added catalogue item #14', 'info', NULL, 1, '2026-11-30 08:09:47'),
 (236, 1, 'System activity', 'Supplier updated catalogue details for item #12', 'info', NULL, 1, '2026-11-30 08:10:18'),
 (237, 1, 'System activity', 'Bioflu — Batch BATCH - 4 removed from active inventory; history retained', 'info', NULL, 1, '2026-11-30 08:11:47'),
@@ -668,9 +708,9 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `relat
 (255, 9, 'Delivery received', 'PO #20 for \"Bioflu\" has been received by the stockroom.', 'success', 20, 1, '2026-11-30 08:56:54'),
 (256, 1, 'System activity', 'Received PO #21 — +1 units of Carbocisteine (batch Batch - 1)', 'info', NULL, 1, '2026-11-30 08:57:01'),
 (257, 9, 'Delivery received', 'PO #21 for \"Carbocisteine\" has been received by the stockroom.', 'success', 21, 1, '2026-11-30 08:57:01'),
-(258, 6, 'Batch Expired · #22', 'Bioflu — Batch: Batch - 5 expired 41 day(s) ago (2026-10-30). 1 unit(s) remain.', 'warning', NULL, 1, '2026-11-30 08:57:02'),
-(259, 6, 'Batch Expiry Warning · #23', 'Carbocisteine — Batch: Batch - 1 expires in 57 day(s) (2027-02-05). 1 unit(s) remain.', 'warning', NULL, 1, '2026-11-30 08:57:02'),
-(260, 6, 'Low Stock Warning: Carbocisteine', 'Carbocisteine has 1 units remaining. Low-stock threshold: 20 units.', 'warning', NULL, 1, '2026-11-30 08:57:02'),
+(258, 6, 'Batch Expired · #22', 'Bioflu — Batch: Batch - 5 expired 42 day(s) ago (2026-10-30). 1 unit(s) remain.', 'warning', NULL, 1, '2026-11-30 08:57:02'),
+(259, 6, 'Batch Expiry Warning · #23', 'Solmux — Batch: Batch - 1 expires in 56 day(s) (2027-02-05). 1 unit(s) remain.', 'warning', NULL, 1, '2026-11-30 08:57:02'),
+(260, 6, 'Low Stock Warning: Solmux', 'Solmux has 1 units remaining. Low-stock threshold: 20 units.', 'warning', NULL, 1, '2026-11-30 08:57:02'),
 (261, 1, 'System activity', 'Updated manager contact details', 'info', NULL, 1, '2026-11-30 08:59:58'),
 (262, 1, 'System activity', 'Raised order for 20 x \"Enervon w/ Zinc\" from \"MedSupply Co.\"', 'info', NULL, 1, '2026-12-01 13:18:09'),
 (263, 9, 'New purchase order draft', 'A new PO #22 for 20 × \"Enervon w/ Zinc\" is awaiting manager approval.', 'info', 22, 1, '2026-12-01 13:18:09'),
@@ -704,8 +744,8 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `relat
 (291, 9, 'Delivery received', 'PO #24 for \"Coamoxiclav\" has been received by the stockroom.', 'success', 24, 1, '2026-12-02 11:36:07'),
 (292, 1, 'System activity', 'Received PO #25 — +1 units of Enervon w/ Zinc (batch BATCH - 3)', 'info', NULL, 1, '2026-12-02 11:36:13'),
 (293, 9, 'Delivery received', 'PO #25 for \"Enervon w/ Zinc\" has been received by the stockroom.', 'success', 25, 1, '2026-12-02 11:36:13'),
-(294, 6, 'Batch Expired · #24', 'Amoxicillin — Batch: BATCH - 3 expired 31 day(s) ago (2026-11-09). 1 unit(s) remain.', 'warning', NULL, 1, '2026-12-02 11:36:38'),
-(295, 6, 'Batch Expired · #25', 'Multivitamins + Zinc — Batch: BATCH - 3 expired 9 day(s) ago (2026-12-01). 1 unit(s) remain.', 'warning', NULL, 1, '2026-12-02 11:36:38'),
+(294, 6, 'Batch Expired · #24', 'Coamoxiclav — Batch: BATCH - 3 expired 32 day(s) ago (2026-11-09). 1 unit(s) remain.', 'warning', NULL, 1, '2026-12-02 11:36:38'),
+(295, 6, 'Batch Expired · #25', 'Enervon w/ Zinc — Batch: BATCH - 3 expired 10 day(s) ago (2026-12-01). 1 unit(s) remain.', 'warning', NULL, 1, '2026-12-02 11:36:38'),
 (296, 1, 'System activity', 'Raised order for 10 x \"Enervon w/ Zinc\" from \"MedSupply Co.\"', 'info', NULL, 1, '2026-12-03 03:39:37'),
 (297, 9, 'New purchase order draft', 'A new PO #26 for 10 × \"Enervon w/ Zinc\" is awaiting manager approval.', 'info', 26, 1, '2026-12-03 03:39:37'),
 (298, 1, 'System activity', 'Raised order for 10 x \"Insulin Vial\" from \"MedSupply Co.\"', 'info', NULL, 1, '2026-12-03 03:39:37'),
@@ -743,8 +783,8 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `relat
 (330, 9, 'Delivery received', 'PO #28 for \"Bioflu\" has been received by the stockroom.', 'success', 28, 1, '2026-12-06 13:09:52'),
 (331, 1, 'System activity', 'Received PO #29 — +10 units of Solmux (batch BATCH - 5)', 'info', NULL, 1, '2026-12-06 13:09:59'),
 (332, 9, 'Delivery received', 'PO #29 for \"Solmux\" has been received by the stockroom.', 'success', 29, 1, '2026-12-06 13:09:59'),
-(333, 6, 'Batch Expired · #27', 'Bioflu — Batch: BATCH - 6 expired 41 day(s) ago (2026-10-30). 10 unit(s) remain.', 'warning', NULL, 1, '2026-12-06 13:10:00'),
-(334, 6, 'Batch Expiry Warning · #28', 'Carbocisteine — Batch: BATCH - 5 expires in 57 day(s) (2027-02-05). 10 unit(s) remain.', 'warning', NULL, 1, '2026-12-06 13:10:00'),
+(333, 6, 'Batch Expired · #27', 'Bioflu — Batch: BATCH - 6 expired 42 day(s) ago (2026-10-30). 10 unit(s) remain.', 'warning', NULL, 1, '2026-12-06 13:10:00'),
+(334, 6, 'Batch Expiry Warning · #28', 'Solmux — Batch: BATCH - 5 expires in 56 day(s) (2027-02-05). 10 unit(s) remain.', 'warning', NULL, 1, '2026-12-06 13:10:00'),
 (335, 1, 'System activity', 'Raised order for 20 x \"Enervon w/ Zinc\" from \"MedSupply Co.\"', 'info', NULL, 1, '2026-12-10 08:22:08'),
 (336, 9, 'New purchase order draft', 'A new PO #30 for 20 × \"Enervon w/ Zinc\" is awaiting manager approval.', 'info', 30, 1, '2026-12-10 08:22:08'),
 (337, 1, 'System activity', 'Approved PO #30 for \"Enervon w/ Zinc\"', 'info', NULL, 1, '2026-12-10 08:22:12'),
@@ -755,7 +795,88 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `relat
 (342, 6, 'Supplier order update', 'PO #30 for \"Multivitamins + Zinc\" has been marked as shipped.', 'success', 30, 1, '2026-12-10 08:22:29'),
 (343, 1, 'System activity', 'Received PO #30 — +20 units of Enervon w/ Zinc (batch BATCH - 5)', 'info', NULL, 1, '2026-12-10 08:22:41'),
 (344, 9, 'Delivery received', 'PO #30 for \"Enervon w/ Zinc\" has been received by the stockroom.', 'success', 30, 1, '2026-12-10 08:22:41'),
-(345, 6, 'Batch Expired · #29', 'Multivitamins + Zinc — Batch: BATCH - 5 expired 9 day(s) ago (2026-12-01). 20 unit(s) remain.', 'warning', NULL, 1, '2026-12-10 08:22:43');
+(345, 6, 'Batch Expired · #29', 'Enervon w/ Zinc — Batch: BATCH - 5 expired 10 day(s) ago (2026-12-01). 20 unit(s) remain.', 'warning', NULL, 1, '2026-12-10 08:22:43'),
+(346, 1, 'System activity', 'Supplier added catalogue item #15', 'info', NULL, 1, '2026-12-11 03:27:13'),
+(347, 1, 'System activity', 'Raised order for 50 x \"Berocca Performans\" from \"MedSupply Co.\"', 'info', NULL, 1, '2026-12-11 03:28:18'),
+(348, 9, 'New purchase order draft', 'A new PO #31 for 50 × \"Berocca Performans\" is awaiting manager approval.', 'info', 31, 1, '2026-12-11 03:28:18'),
+(349, 1, 'System activity', 'Raised order for 20 x \"Bioflu\" from \"MedSupply Co.\"', 'info', NULL, 1, '2026-12-11 03:28:18'),
+(350, 9, 'New purchase order draft', 'A new PO #32 for 20 × \"Bioflu\" is awaiting manager approval.', 'info', 32, 1, '2026-12-11 03:28:18'),
+(351, 1, 'System activity', 'Raised order for 20 x \"Insulin Vial\" from \"MedSupply Co.\"', 'info', NULL, 1, '2026-12-11 03:28:18'),
+(352, 9, 'New purchase order draft', 'A new PO #33 for 20 × \"Insulin Vial\" is awaiting manager approval.', 'info', 33, 1, '2026-12-11 03:28:18'),
+(353, 1, 'System activity', 'Approved PO #31 for \"Berocca Performans\"', 'info', NULL, 1, '2026-12-11 03:28:23'),
+(354, 9, 'New purchase order', 'PO #31 for 50 × \"Berocca Performans\" is ready for acknowledgement.', 'info', 31, 1, '2026-12-11 03:28:23'),
+(355, 1, 'System activity', 'Approved PO #33 for \"Insulin Vial\"', 'info', NULL, 1, '2026-12-11 03:28:25'),
+(356, 9, 'New purchase order', 'PO #33 for 20 × \"Insulin Vial\" is ready for acknowledgement.', 'info', 33, 1, '2026-12-11 03:28:25'),
+(357, 1, 'System activity', 'Approved PO #32 for \"Bioflu\"', 'info', NULL, 1, '2026-12-11 03:28:26'),
+(358, 9, 'New purchase order', 'PO #32 for 20 × \"Bioflu\" is ready for acknowledgement.', 'info', 32, 1, '2026-12-11 03:28:26'),
+(359, 1, 'System activity', 'Supplier acknowledged PO #31 for \"Multivitamins and Minerals\"', 'info', NULL, 1, '2026-12-11 03:28:45'),
+(360, 6, 'Supplier order update', 'PO #31 for \"Multivitamins and Minerals\" has been acknowledged.', 'info', 31, 1, '2026-12-11 03:28:45'),
+(361, 1, 'System activity', 'Supplier acknowledged PO #32 for \"Bioflu\"', 'info', NULL, 1, '2026-12-11 03:28:53'),
+(362, 6, 'Supplier order update', 'PO #32 for \"Bioflu\" has been acknowledged.', 'info', 32, 1, '2026-12-11 03:28:53'),
+(363, 1, 'System activity', 'Supplier acknowledged PO #33 for \"Insulin Vial\"', 'info', NULL, 1, '2026-12-11 03:28:56'),
+(364, 6, 'Supplier order update', 'PO #33 for \"Insulin Vial\" has been acknowledged.', 'info', 33, 1, '2026-12-11 03:28:56'),
+(365, 1, 'System activity', 'Supplier marked as shipped PO #33 for \"Insulin Vial\"', 'info', NULL, 1, '2026-12-11 03:29:09'),
+(366, 6, 'Supplier order update', 'PO #33 for \"Insulin Vial\" has been marked as shipped.', 'success', 33, 1, '2026-12-11 03:29:09'),
+(367, 1, 'System activity', 'Supplier marked as shipped PO #32 for \"Bioflu\"', 'info', NULL, 1, '2026-12-11 03:29:12'),
+(368, 6, 'Supplier order update', 'PO #32 for \"Bioflu\" has been marked as shipped.', 'success', 32, 1, '2026-12-11 03:29:12'),
+(369, 1, 'System activity', 'Supplier marked as shipped PO #31 for \"Multivitamins and Minerals\"', 'info', NULL, 1, '2026-12-11 03:29:14'),
+(370, 6, 'Supplier order update', 'PO #31 for \"Multivitamins and Minerals\" has been marked as shipped.', 'success', 31, 1, '2026-12-11 03:29:14'),
+(371, 1, 'System activity', 'Received PO #31 — +50 units of Berocca Performans (batch BATCH - 1)', 'info', NULL, 1, '2026-12-11 03:29:54'),
+(372, 9, 'Delivery received', 'PO #31 for \"Berocca Performans\" has been received by the stockroom.', 'success', 31, 1, '2026-12-11 03:29:54'),
+(373, 1, 'System activity', 'Received PO #33 — +20 units of Insulin Vial (batch BATCH - 4)', 'info', NULL, 1, '2026-12-11 03:30:02'),
+(374, 9, 'Delivery received', 'PO #33 for \"Insulin Vial\" has been received by the stockroom.', 'success', 33, 1, '2026-12-11 03:30:02'),
+(375, 1, 'System activity', 'Received PO #32 — +20 units of Bioflu (batch BATCH - 6)', 'info', NULL, 1, '2026-12-11 03:30:18'),
+(376, 9, 'Delivery received', 'PO #32 for \"Bioflu\" has been received by the stockroom.', 'success', 32, 1, '2026-12-11 03:30:18'),
+(377, 6, 'Batch Expired · #32', 'Bioflu — Batch: BATCH - 6 expired 42 day(s) ago (2026-10-30). 20 unit(s) remain.', 'warning', NULL, 1, '2026-12-11 03:30:21'),
+(378, 6, 'Batch Expiry Warning · #30', 'Berocca Performans — Batch: BATCH - 1 expires in 88 day(s) (2027-03-09). 50 unit(s) remain.', 'warning', NULL, 1, '2026-12-11 03:30:21');
+INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `related_po_id`, `is_read`, `created_at`) VALUES
+(379, 6, 'Low Stock Warning: Berocca Performans', 'Berocca Performans has 50 units remaining. Low-stock threshold: 50 units.', 'warning', NULL, 1, '2026-12-11 03:30:21'),
+(380, 1, 'System activity', '\"Amoxicillin\" — Quantity set to 100 units', 'info', NULL, 1, '2026-12-11 03:39:56'),
+(381, 1, 'System activity', 'Coamoxiclav — Batch BATCH - 1 remaining quantity adjusted from 99 to 98', 'info', NULL, 1, '2026-12-11 03:49:56'),
+(382, 1, 'System activity', 'Raised order for 20 x \"Berocca Performans\" from \"MedSupply Co.\"', 'info', NULL, 1, '2026-12-11 03:51:36'),
+(383, 9, 'New purchase order draft', 'A new PO #34 for 20 × \"Berocca Performans\" is awaiting manager approval.', 'info', 34, 1, '2026-12-11 03:51:36'),
+(384, 1, 'System activity', 'Raised order for 20 x \"Coamoxiclav\" from \"MedSupply Co.\"', 'info', NULL, 1, '2026-12-11 03:51:36'),
+(385, 9, 'New purchase order draft', 'A new PO #35 for 20 × \"Coamoxiclav\" is awaiting manager approval.', 'info', 35, 1, '2026-12-11 03:51:36'),
+(386, 1, 'System activity', 'Raised order for 20 x \"Solmux\" from \"MedSupply Co.\"', 'info', NULL, 1, '2026-12-11 03:51:36'),
+(387, 9, 'New purchase order draft', 'A new PO #36 for 20 × \"Solmux\" is awaiting manager approval.', 'info', 36, 1, '2026-12-11 03:51:36'),
+(388, 1, 'System activity', 'Raised order for 10 x \"Insulin Vial\" from \"MedSupply Co.\"', 'info', NULL, 1, '2026-12-11 03:51:36'),
+(389, 9, 'New purchase order draft', 'A new PO #37 for 10 × \"Insulin Vial\" is awaiting manager approval.', 'info', 37, 1, '2026-12-11 03:51:36'),
+(390, 1, 'System activity', 'Approved PO #36 for \"Solmux\"', 'info', NULL, 1, '2026-12-11 03:51:55'),
+(391, 9, 'New purchase order', 'PO #36 for 20 × \"Solmux\" is ready for acknowledgement.', 'info', 36, 1, '2026-12-11 03:51:55'),
+(392, 1, 'System activity', 'Approved PO #34 for \"Berocca Performans\"', 'info', NULL, 1, '2026-12-11 03:51:57'),
+(393, 9, 'New purchase order', 'PO #34 for 20 × \"Berocca Performans\" is ready for acknowledgement.', 'info', 34, 1, '2026-12-11 03:51:57'),
+(394, 1, 'System activity', 'Approved PO #37 for \"Insulin Vial\"', 'info', NULL, 1, '2026-12-11 03:51:59'),
+(395, 9, 'New purchase order', 'PO #37 for 10 × \"Insulin Vial\" is ready for acknowledgement.', 'info', 37, 1, '2026-12-11 03:51:59'),
+(396, 1, 'System activity', 'Approved PO #35 for \"Coamoxiclav\"', 'info', NULL, 1, '2026-12-11 03:52:00'),
+(397, 9, 'New purchase order', 'PO #35 for 20 × \"Coamoxiclav\" is ready for acknowledgement.', 'info', 35, 1, '2026-12-11 03:52:00'),
+(398, 1, 'System activity', 'Supplier acknowledged PO #37 for \"Insulin Vial\"', 'info', NULL, 1, '2026-12-11 03:52:14'),
+(399, 6, 'Supplier order update', 'PO #37 for \"Insulin Vial\" has been acknowledged.', 'info', 37, 1, '2026-12-11 03:52:14'),
+(400, 1, 'System activity', 'Supplier acknowledged PO #34 for \"Berocca Performans\"', 'info', NULL, 1, '2026-12-11 03:52:17'),
+(401, 6, 'Supplier order update', 'PO #34 for \"Berocca Performans\" has been acknowledged.', 'info', 34, 1, '2026-12-11 03:52:17'),
+(402, 1, 'System activity', 'Supplier acknowledged PO #36 for \"Solmux\"', 'info', NULL, 1, '2026-12-11 03:52:20'),
+(403, 6, 'Supplier order update', 'PO #36 for \"Solmux\" has been acknowledged.', 'info', 36, 1, '2026-12-11 03:52:20'),
+(404, 1, 'System activity', 'Supplier acknowledged PO #35 for \"Coamoxiclav\"', 'info', NULL, 1, '2026-12-11 03:52:22'),
+(405, 6, 'Supplier order update', 'PO #35 for \"Coamoxiclav\" has been acknowledged.', 'info', 35, 1, '2026-12-11 03:52:22'),
+(406, 1, 'System activity', 'Supplier marked as shipped PO #37 for \"Insulin Vial\"', 'info', NULL, 1, '2026-12-11 03:52:26'),
+(407, 6, 'Supplier order update', 'PO #37 for \"Insulin Vial\" has been marked as shipped.', 'success', 37, 1, '2026-12-11 03:52:26'),
+(408, 1, 'System activity', 'Supplier marked as shipped PO #34 for \"Berocca Performans\"', 'info', NULL, 1, '2026-12-11 03:52:29'),
+(409, 6, 'Supplier order update', 'PO #34 for \"Berocca Performans\" has been marked as shipped.', 'success', 34, 1, '2026-12-11 03:52:29'),
+(410, 1, 'System activity', 'Supplier marked as shipped PO #36 for \"Solmux\"', 'info', NULL, 1, '2026-12-11 03:52:31'),
+(411, 6, 'Supplier order update', 'PO #36 for \"Solmux\" has been marked as shipped.', 'success', 36, 1, '2026-12-11 03:52:31'),
+(412, 1, 'System activity', 'Supplier marked as shipped PO #35 for \"Coamoxiclav\"', 'info', NULL, 1, '2026-12-11 03:52:33'),
+(413, 6, 'Supplier order update', 'PO #35 for \"Coamoxiclav\" has been marked as shipped.', 'success', 35, 1, '2026-12-11 03:52:33'),
+(414, 1, 'System activity', 'Received PO #36 — +20 units of Solmux (batch BATCH - 7)', 'info', NULL, 1, '2026-12-11 03:53:04'),
+(415, 9, 'Delivery received', 'PO #36 for \"Solmux\" has been received by the stockroom.', 'success', 36, 1, '2026-12-11 03:53:04'),
+(416, 6, 'Batch Expiry Warning · #33', 'Solmux — Batch: BATCH - 7 expires in 56 day(s) (2027-02-05). 20 unit(s) remain.', 'warning', NULL, 1, '2026-12-11 03:53:08'),
+(417, 1, 'System activity', 'Received PO #34 — +20 units of Berocca Performans (batch BATCH -2)', 'info', NULL, 1, '2026-12-11 03:53:44'),
+(418, 9, 'Delivery received', 'PO #34 for \"Berocca Performans\" has been received by the stockroom.', 'success', 34, 1, '2026-12-11 03:53:44'),
+(419, 1, 'System activity', 'Received PO #35 — +20 units of Coamoxiclav (batch BATCH - 5)', 'info', NULL, 1, '2026-12-11 03:53:50'),
+(420, 9, 'Delivery received', 'PO #35 for \"Coamoxiclav\" has been received by the stockroom.', 'success', 35, 1, '2026-12-11 03:53:50'),
+(421, 1, 'System activity', 'Received PO #37 — +10 units of Insulin Vial (batch BATCH - 6)', 'info', NULL, 1, '2026-12-11 03:53:59'),
+(422, 9, 'Delivery received', 'PO #37 for \"Insulin Vial\" has been received by the stockroom.', 'success', 37, 1, '2026-12-11 03:53:59'),
+(423, 6, 'Batch Expired · #35', 'Coamoxiclav — Batch: BATCH - 5 expired 32 day(s) ago (2026-11-09). 20 unit(s) remain.', 'warning', NULL, 1, '2026-12-11 03:54:01'),
+(424, 6, 'Batch Expiry Warning · #34', 'Berocca Performans — Batch: BATCH -2 expires in 88 day(s) (2027-03-09). 20 unit(s) remain.', 'warning', NULL, 1, '2026-12-11 03:54:01'),
+(425, 1, 'System activity', 'Deleted item \"Biogesic\" (SKU-3350)', 'info', NULL, 1, '2026-12-11 03:58:03');
 
 -- --------------------------------------------------------
 
@@ -800,7 +921,14 @@ INSERT INTO `purchase_orders` (`id`, `stock_item_id`, `supplier_id`, `manager_id
 (27, 6, 1, 6, 'a749194a5de7128b2a25e519b8ba93f7', 10, 'received', '2026-12-03 03:39:37'),
 (28, 12, 1, 6, 'bf94310ad21598fc5f0bf6e1464f91c9', 10, 'received', '2026-12-06 13:09:02'),
 (29, 14, 1, 6, 'bf94310ad21598fc5f0bf6e1464f91c9', 10, 'received', '2026-12-06 13:09:02'),
-(30, 13, 1, 6, '29b42ee94f8ee3ec4e53d39b15f52ee1', 20, 'received', '2026-12-10 08:22:08');
+(30, 13, 1, 6, '29b42ee94f8ee3ec4e53d39b15f52ee1', 20, 'received', '2026-12-10 08:22:08'),
+(31, 15, 1, 6, 'dff9798287720c925dea3309bd98cdd5', 50, 'received', '2026-12-11 03:28:18'),
+(32, 12, 1, 6, 'dff9798287720c925dea3309bd98cdd5', 20, 'received', '2026-12-11 03:28:18'),
+(33, 6, 1, 6, 'dff9798287720c925dea3309bd98cdd5', 20, 'received', '2026-12-11 03:28:18'),
+(34, 15, 1, 6, 'd129a82153de688bcea135ce42583e21', 20, 'received', '2026-12-11 03:51:36'),
+(35, 2, 1, 6, 'd129a82153de688bcea135ce42583e21', 20, 'received', '2026-12-11 03:51:36'),
+(36, 14, 1, 6, 'd129a82153de688bcea135ce42583e21', 20, 'received', '2026-12-11 03:51:36'),
+(37, 6, 1, 6, 'd129a82153de688bcea135ce42583e21', 10, 'received', '2026-12-11 03:51:36');
 
 -- --------------------------------------------------------
 
@@ -851,7 +979,9 @@ INSERT INTO `purchase_receipts` (`id`, `order_group_id`, `digital_receipt_no`, `
 (13, '2', 'ghgh', '2026-10-29', 'Pesos', 100000.00, 200.00, 100.00, 99900.00, 'cash', 'John Doe (Manager 1)', 'MedSupplyCo.', 'Sogod', 'PharmaCoop.', 'Libagon', 'Bioflu × 100 @ Pesos 1,000.00 = Pesos 100,000.00', '[{\"item_id\":12,\"item_name\":\"Bioflu\",\"quantity\":100,\"unit_price\":1000,\"line_total\":100000}]', '', '../uploads/receipts/receipt_c099da3ef40ab7af2df460b7.png', NULL, NULL, NULL, NULL, NULL, 6, '2026-10-28 06:27:29', '2026-10-28 06:27:29'),
 (14, '190', '244-242-121-ZC', '2026-10-28', 'Pesos', 2000.00, 200.00, 100.00, 1900.00, 'cash', 'John Doe (Manager 1)', 'MedSupplyCo.', 'Sogod', 'PharmaCoop.', 'Libagon', 'Bioflu × 10 @ Pesos 200.00 = Pesos 2,000.00', '[{\"item_id\":12,\"item_name\":\"Bioflu\",\"quantity\":10,\"unit_price\":200,\"line_total\":2000}]', '', '../uploads/receipts/receipt_9d02fc93dddf20d740544c57.png', NULL, NULL, NULL, NULL, NULL, 9, '2026-10-28 13:13:26', '2026-11-13 03:57:09'),
 (20, '231968c0920e7aa14dd4eeee34835386', '21231', '2026-11-30', 'PHP', 5500.00, 120.00, 10.00, 5390.00, 'cash', 'John Doe (Manager 1)', 'MedSupplyCo.', 'Sogod', 'PharmaCoop.', 'Libagon', 'Multivitamins + Zinc × 1 @ PHP 2,500.00 = PHP 2,500.00\nBioflu × 1 @ PHP 3,000.00 = PHP 3,000.00', '[{\"item_id\":13,\"item_name\":\"Multivitamins + Zinc\",\"quantity\":1,\"unit_price\":2500,\"line_total\":2500},{\"item_id\":12,\"item_name\":\"Bioflu\",\"quantity\":1,\"unit_price\":3000,\"line_total\":3000}]', '', NULL, NULL, NULL, NULL, NULL, NULL, 9, '2026-11-30 07:28:11', '2026-11-30 07:28:11'),
-(21, 'f1abb3f2def355bf76b098daa2ae1974', '22222', '2026-11-30', 'PHP', 3800.00, 200.00, 100.00, 3700.00, 'cash', 'John Doe (Manager 1)', 'MedSupplyCo.', 'Sogod', 'PharmaCoop.', 'Libagon', 'Bioflu × 1 @ PHP 2,000.00 = PHP 2,000.00\nCarbocisteine × 1 @ PHP 1,800.00 = PHP 1,800.00', '[{\"item_id\":12,\"item_name\":\"Bioflu\",\"quantity\":1,\"unit_price\":2000,\"line_total\":2000},{\"item_id\":14,\"item_name\":\"Carbocisteine\",\"quantity\":1,\"unit_price\":1800,\"line_total\":1800}]', '', NULL, NULL, NULL, NULL, NULL, NULL, 9, '2026-11-30 08:58:51', '2026-11-30 08:58:51');
+(21, 'f1abb3f2def355bf76b098daa2ae1974', '22222', '2026-11-30', 'PHP', 3800.00, 200.00, 100.00, 3700.00, 'cash', 'John Doe (Manager 1)', 'MedSupplyCo.', 'Sogod', 'PharmaCoop.', 'Libagon', 'Bioflu × 1 @ PHP 2,000.00 = PHP 2,000.00\nCarbocisteine × 1 @ PHP 1,800.00 = PHP 1,800.00', '[{\"item_id\":12,\"item_name\":\"Bioflu\",\"quantity\":1,\"unit_price\":2000,\"line_total\":2000},{\"item_id\":14,\"item_name\":\"Carbocisteine\",\"quantity\":1,\"unit_price\":1800,\"line_total\":1800}]', '', NULL, NULL, NULL, NULL, NULL, NULL, 9, '2026-11-30 08:58:51', '2026-11-30 08:58:51'),
+(22, '29b42ee94f8ee3ec4e53d39b15f52ee1', '111111', '2026-12-10', 'PHP', 40000.00, 200.00, 90.00, 39890.00, 'cash', 'John Doe (Manager 1)', 'MedSupplyCo.', 'Sogod', 'PharmaCoop.', 'Libagon', 'Multivitamins + Zinc × 20 @ PHP 2,000.00 = PHP 40,000.00', '[{\"item_id\":13,\"item_name\":\"Multivitamins + Zinc\",\"quantity\":20,\"unit_price\":2000,\"line_total\":40000}]', 'ok', NULL, NULL, NULL, NULL, NULL, NULL, 9, '2026-12-11 03:09:53', '2026-12-11 03:09:53'),
+(23, 'd129a82153de688bcea135ce42583e21', '33333', '2026-12-11', 'PHP', 145000.00, 200.00, 100.00, 144900.00, 'cash', 'John Doe (Manager 1)', 'MedSupplyCo.', 'Sogod', 'PharmaCoop.', 'Libagon', 'Multivitamins and Minerals × 20 @ PHP 2,000.00 = PHP 40,000.00\nAmoxicillin × 20 @ PHP 1,000.00 = PHP 20,000.00\nCarbocisteine × 20 @ PHP 3,000.00 = PHP 60,000.00\nInsulin Vial × 10 @ PHP 2,500.00 = PHP 25,000.00', '[{\"item_id\":15,\"item_name\":\"Multivitamins and Minerals\",\"quantity\":20,\"unit_price\":2000,\"line_total\":40000},{\"item_id\":2,\"item_name\":\"Amoxicillin\",\"quantity\":20,\"unit_price\":1000,\"line_total\":20000},{\"item_id\":14,\"item_name\":\"Carbocisteine\",\"quantity\":20,\"unit_price\":3000,\"line_total\":60000},{\"item_id\":6,\"item_name\":\"Insulin Vial\",\"quantity\":10,\"unit_price\":2500,\"line_total\":25000}]', '', NULL, NULL, NULL, NULL, NULL, NULL, 9, '2026-12-11 03:56:29', '2026-12-11 03:56:29');
 
 -- --------------------------------------------------------
 
@@ -876,9 +1006,8 @@ CREATE TABLE `stock_batches` (
 --
 
 INSERT INTO `stock_batches` (`id`, `stock_item_id`, `purchase_order_id`, `batch_number`, `expiry_date`, `quantity_received`, `quantity_remaining`, `is_archived`, `received_at`) VALUES
-(2, 2, NULL, 'BATCH - 1', '2026-11-09', 100, 100, 0, '2026-10-28 01:43:38'),
+(2, 2, NULL, 'BATCH - 1', '2026-11-09', 100, 98, 0, '2026-10-28 01:43:38'),
 (6, 6, NULL, 'OPENING-6', '2026-09-20', 145, 0, 1, '2026-10-28 01:43:38'),
-(8, 10, NULL, 'BATCH - 1', '2026-11-04', 100, 100, 0, '2026-10-28 01:43:38'),
 (9, 12, NULL, 'BATCH-1', '2026-10-30', 20, 20, 0, '2026-10-28 01:43:38'),
 (16, 12, 14, 'BATCH-2', '2026-11-11', 100, 0, 1, '2026-10-28 02:03:13'),
 (17, 12, 15, 'BATCH - 3', '2026-11-04', 100, 100, 0, '2026-10-28 06:29:35'),
@@ -893,7 +1022,14 @@ INSERT INTO `stock_batches` (`id`, `stock_item_id`, `purchase_order_id`, `batch_
 (26, 6, 27, 'BATCH - 4', NULL, 10, 10, 0, '2026-12-03 03:42:28'),
 (27, 12, 28, 'BATCH - 6', '2026-10-30', 10, 10, 0, '2026-12-06 13:09:52'),
 (28, 14, 29, 'BATCH - 5', '2027-02-05', 10, 10, 0, '2026-12-06 13:09:59'),
-(29, 13, 30, 'BATCH - 5', '2026-12-01', 20, 20, 0, '2026-12-10 08:22:41');
+(29, 13, 30, 'BATCH - 5', '2026-12-01', 20, 20, 0, '2026-12-10 08:22:41'),
+(30, 15, 31, 'BATCH - 1', '2027-03-09', 50, 50, 0, '2026-12-11 03:29:54'),
+(31, 6, 33, 'BATCH - 4', NULL, 20, 20, 0, '2026-12-11 03:30:02'),
+(32, 12, 32, 'BATCH - 6', '2026-10-30', 20, 20, 0, '2026-12-11 03:30:18'),
+(33, 14, 36, 'BATCH - 7', '2027-02-05', 20, 20, 0, '2026-12-11 03:53:04'),
+(34, 15, 34, 'BATCH -2', '2027-03-09', 20, 20, 0, '2026-12-11 03:53:44'),
+(35, 2, 35, 'BATCH - 5', '2026-11-09', 20, 20, 0, '2026-12-11 03:53:50'),
+(36, 6, 37, 'BATCH - 6', NULL, 10, 10, 0, '2026-12-11 03:53:59');
 
 -- --------------------------------------------------------
 
@@ -925,12 +1061,12 @@ CREATE TABLE `stock_items` (
 --
 
 INSERT INTO `stock_items` (`id`, `sku`, `name`, `generic_name`, `brand_name`, `active_ingredient`, `dosage`, `specifications`, `packaging`, `pack_specification`, `quantity`, `supplier_quantity`, `manager_tracked`, `reorder_threshold`, `expiry_date`, `supplier_id`) VALUES
-(2, 'SKU-2292', 'Amoxicillin', 'Amoxicillin', 'Coamoxiclav', '', '5mg', '100 tablets', 'Boxes', 'Boxes', 101, 73, 1, 80, '2026-11-09', 1),
-(6, 'SKU-2296', 'Insulin Vial', 'Insulin Vial', '', '', '10ml', '', '', '', 20, 80, 1, 20, NULL, 1),
-(10, 'SKU-3350', 'Biogesic', 'Biogesic', NULL, NULL, NULL, NULL, NULL, NULL, 100, 100, 1, 15, '2026-11-04', 3),
-(12, 'SKU-3390', 'Bioflu', 'Bioflu', '', '', '', '', '', '', 132, 79, 1, 10, '2026-10-30', 1),
+(2, 'SKU-2292', 'Amoxicillin', 'Amoxicillin', 'Coamoxiclav', '', '5mg', '100 tablets', 'Boxes', 'Boxes', 119, 53, 1, 80, '2026-11-09', 1),
+(6, 'SKU-2296', 'Insulin Vial', 'Insulin Vial', '', '', '10ml', '', '', '', 50, 50, 1, 20, NULL, 1),
+(12, 'SKU-3390', 'Bioflu', 'Bioflu', '', '', '', '', '', '', 152, 59, 1, 10, '2026-10-30', 1),
 (13, 'SKU-3391', 'Multivitamins + Zinc', 'Multivitamins + Zinc', 'Enervon w/ Zinc', '', '', '100 tablets', 'Box', 'Box', 22, 79, 1, 20, '2026-12-01', 1),
-(14, 'SKU-3392', 'Carbocisteine', 'Carbocisteine', 'Solmux', '', '500mg', '100 capsules', 'Boxes', 'Boxes', 11, 89, 1, 20, '2027-02-05', 1);
+(14, 'SKU-3392', 'Carbocisteine', 'Carbocisteine', 'Solmux', '', '500mg', '100 capsules', 'Boxes', 'Boxes', 31, 69, 1, 20, '2027-02-05', 1),
+(15, 'SKU-4590', 'Multivitamins and Minerals', 'Multivitamins and Minerals', 'Berocca Performans', '', '', '10 tabs', 'Box', 'Box', 70, 80, 1, 50, '2027-03-09', 1);
 
 -- --------------------------------------------------------
 
@@ -950,7 +1086,6 @@ CREATE TABLE `stock_log` (
 --
 
 INSERT INTO `stock_log` (`id`, `stock_item_id`, `message`, `logged_at`) VALUES
-(2, 10, 'Item added to inventory', '2026-09-16 15:48:36'),
 (8, 2, 'Reorder threshold set to 80 units', '2026-10-25 13:51:40'),
 (9, 2, 'Expiry date updated to 2026-11-24', '2026-10-25 14:11:09'),
 (10, 6, 'Received 20 units from PO #7', '2026-10-25 14:14:59'),
@@ -966,7 +1101,6 @@ INSERT INTO `stock_log` (`id`, `stock_item_id`, `message`, `logged_at`) VALUES
 (22, 12, 'Batch BATCH-2 removed from active inventory; history retained', '2026-10-28 06:22:01'),
 (23, 12, 'Received 100 units from PO #15 into batch BATCH - 3 (expires 2026-11-04)', '2026-10-28 06:29:35'),
 (24, 12, 'Batch BATCH-1 details updated', '2026-10-28 06:30:26'),
-(25, 10, 'Batch BATCH - 1 details updated', '2026-10-28 06:39:56'),
 (28, 12, 'Received 10 units from PO #16 into batch BATCH - 4 (expires 2026-10-28)', '2026-10-28 13:12:13'),
 (29, 2, 'Quantity set to 100 units', '2026-11-28 14:28:28'),
 (30, 2, 'Reorder threshold set to 80 units', '2026-11-28 14:28:31'),
@@ -983,7 +1117,16 @@ INSERT INTO `stock_log` (`id`, `stock_item_id`, `message`, `logged_at`) VALUES
 (41, 6, 'Received 10 units from PO #27 into batch BATCH - 4', '2026-12-03 03:42:28'),
 (42, 12, 'Received 10 units from PO #28 into batch BATCH - 6 (expires 2026-10-30)', '2026-12-06 13:09:52'),
 (43, 14, 'Received 10 units from PO #29 into batch BATCH - 5 (expires 2027-02-05)', '2026-12-06 13:09:59'),
-(44, 13, 'Received 20 units from PO #30 into batch BATCH - 5 (expires 2026-12-01)', '2026-12-10 08:22:41');
+(44, 13, 'Received 20 units from PO #30 into batch BATCH - 5 (expires 2026-12-01)', '2026-12-10 08:22:41'),
+(45, 15, 'Received 50 units from PO #31 into batch BATCH - 1 (expires 2027-03-09)', '2026-12-11 03:29:54'),
+(46, 6, 'Received 20 units from PO #33 into batch BATCH - 4', '2026-12-11 03:30:02'),
+(47, 12, 'Received 20 units from PO #32 into batch BATCH - 6 (expires 2026-10-30)', '2026-12-11 03:30:18'),
+(48, 2, 'Quantity set to 100 units', '2026-12-11 03:39:56'),
+(49, 2, 'Batch BATCH - 1 remaining quantity adjusted from 99 to 98', '2026-12-11 03:49:56'),
+(50, 14, 'Received 20 units from PO #36 into batch BATCH - 7 (expires 2027-02-05)', '2026-12-11 03:53:04'),
+(51, 15, 'Received 20 units from PO #34 into batch BATCH -2 (expires 2027-03-09)', '2026-12-11 03:53:44'),
+(52, 2, 'Received 20 units from PO #35 into batch BATCH - 5 (expires 2026-11-09)', '2026-12-11 03:53:50'),
+(53, 6, 'Received 10 units from PO #37 into batch BATCH - 6', '2026-12-11 03:53:59');
 
 -- --------------------------------------------------------
 
@@ -1116,7 +1259,28 @@ INSERT INTO `transaction_records` (`id`, `purchase_order_id`, `record_type`, `re
 (65, 29, 'receipt', 6, '', 'Received 10 units from PO #29 into batch BATCH - 5 (expires 2027-02-05)', '2026-12-06 13:09:59'),
 (66, 30, 'acknowledgement', 9, '', '', '2026-12-10 08:22:26'),
 (67, 30, 'shipment', 9, '', '', '2026-12-10 08:22:29'),
-(68, 30, 'receipt', 6, '', 'Received 20 units from PO #30 into batch BATCH - 5 (expires 2026-12-01)', '2026-12-10 08:22:41');
+(68, 30, 'receipt', 6, '', 'Received 20 units from PO #30 into batch BATCH - 5 (expires 2026-12-01)', '2026-12-10 08:22:41'),
+(69, 31, 'acknowledgement', 9, '', '', '2026-12-11 03:28:45'),
+(70, 32, 'acknowledgement', 9, '', '', '2026-12-11 03:28:53'),
+(71, 33, 'acknowledgement', 9, '', '', '2026-12-11 03:28:56'),
+(72, 33, 'shipment', 9, '', '', '2026-12-11 03:29:09'),
+(73, 32, 'shipment', 9, '', '', '2026-12-11 03:29:12'),
+(74, 31, 'shipment', 9, '', '', '2026-12-11 03:29:14'),
+(75, 31, 'receipt', 6, '', 'Received 50 units from PO #31 into batch BATCH - 1 (expires 2027-03-09)', '2026-12-11 03:29:54'),
+(76, 33, 'receipt', 6, '', 'Received 20 units from PO #33 into batch BATCH - 4', '2026-12-11 03:30:02'),
+(77, 32, 'receipt', 6, '', 'Received 20 units from PO #32 into batch BATCH - 6 (expires 2026-10-30)', '2026-12-11 03:30:18'),
+(78, 37, 'acknowledgement', 9, '', '', '2026-12-11 03:52:14'),
+(79, 34, 'acknowledgement', 9, '', '', '2026-12-11 03:52:17'),
+(80, 36, 'acknowledgement', 9, '', '', '2026-12-11 03:52:20'),
+(81, 35, 'acknowledgement', 9, '', '', '2026-12-11 03:52:22'),
+(82, 37, 'shipment', 9, '', '', '2026-12-11 03:52:26'),
+(83, 34, 'shipment', 9, '', '', '2026-12-11 03:52:29'),
+(84, 36, 'shipment', 9, '', '', '2026-12-11 03:52:31'),
+(85, 35, 'shipment', 9, '', '', '2026-12-11 03:52:33'),
+(86, 36, 'receipt', 6, '', 'Received 20 units from PO #36 into batch BATCH - 7 (expires 2027-02-05)', '2026-12-11 03:53:04'),
+(87, 34, 'receipt', 6, '', 'Received 20 units from PO #34 into batch BATCH -2 (expires 2027-03-09)', '2026-12-11 03:53:44'),
+(88, 35, 'receipt', 6, '', 'Received 20 units from PO #35 into batch BATCH - 5 (expires 2026-11-09)', '2026-12-11 03:53:50'),
+(89, 37, 'receipt', 6, '', 'Received 10 units from PO #37 into batch BATCH - 6', '2026-12-11 03:53:59');
 
 -- --------------------------------------------------------
 
@@ -1254,7 +1418,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `activity_log`
 --
 ALTER TABLE `activity_log`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=200;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=239;
 
 --
 -- AUTO_INCREMENT for table `login_audit`
@@ -1266,37 +1430,37 @@ ALTER TABLE `login_audit`
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=346;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=426;
 
 --
 -- AUTO_INCREMENT for table `purchase_orders`
 --
 ALTER TABLE `purchase_orders`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- AUTO_INCREMENT for table `purchase_receipts`
 --
 ALTER TABLE `purchase_receipts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `stock_batches`
 --
 ALTER TABLE `stock_batches`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- AUTO_INCREMENT for table `stock_items`
 --
 ALTER TABLE `stock_items`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `stock_log`
 --
 ALTER TABLE `stock_log`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
 
 --
 -- AUTO_INCREMENT for table `suppliers`
@@ -1308,7 +1472,7 @@ ALTER TABLE `suppliers`
 -- AUTO_INCREMENT for table `transaction_records`
 --
 ALTER TABLE `transaction_records`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=69;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=90;
 
 --
 -- AUTO_INCREMENT for table `users`

@@ -15,13 +15,13 @@ $expiring     = $conn->query("SELECT COUNT(*) c FROM stock_batches sb JOIN stock
 $pendingPOs   = $conn->query("SELECT COUNT(*) AS c FROM purchase_orders WHERE status = 'pending'")->fetch_assoc()['c'];
 
 $alerts = $conn->query("
-    SELECT id, name, 'low' AS kind, quantity, reorder_threshold, NULL AS expiry_date
+    SELECT id, COALESCE(NULLIF(brand_name,''), NULLIF(generic_name,''), name) AS name, 'low' AS kind, quantity, reorder_threshold, NULL AS expiry_date
     FROM stock_items WHERE manager_tracked=1 AND quantity <= reorder_threshold
     UNION ALL
-    SELECT si.id, CONCAT(si.name, ' — Batch ', sb.batch_number) AS name, 'expiring' AS kind, sb.quantity_remaining, NULL, sb.expiry_date
+    SELECT si.id, CONCAT(COALESCE(NULLIF(si.brand_name,''), NULLIF(si.generic_name,''), si.name), ' — Batch ', sb.batch_number) AS name, 'expiring' AS kind, sb.quantity_remaining, NULL, sb.expiry_date
     FROM stock_batches sb JOIN stock_items si ON si.id=sb.stock_item_id WHERE si.manager_tracked=1 AND sb.is_archived=0 AND sb.quantity_remaining>0 AND sb.expiry_date IS NOT NULL AND sb.expiry_date <= DATE_ADD(CURDATE(), INTERVAL $expiryDays DAY)
     UNION ALL
-    SELECT si.id, si.name, 'expiring' AS kind, NULL, NULL, si.expiry_date
+    SELECT si.id, COALESCE(NULLIF(si.brand_name,''), NULLIF(si.generic_name,''), si.name) AS name, 'expiring' AS kind, NULL, NULL, si.expiry_date
     FROM stock_items si WHERE si.manager_tracked=1 AND si.expiry_date IS NOT NULL AND si.expiry_date <= DATE_ADD(CURDATE(), INTERVAL $expiryDays DAY) AND NOT EXISTS (SELECT 1 FROM stock_batches sb WHERE sb.stock_item_id=si.id)
     LIMIT 6
 ");
